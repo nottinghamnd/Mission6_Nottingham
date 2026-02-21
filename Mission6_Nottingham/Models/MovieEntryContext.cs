@@ -8,7 +8,9 @@ namespace Mission6_Nottingham.Models
         {
 
         }
-        public DbSet<NewMovie> Movies { get; set; }
+        public DbSet<Movie> Movies { get; set; }
+
+        public DbSet<Category> Categories { get; set; }
     }
 }
 

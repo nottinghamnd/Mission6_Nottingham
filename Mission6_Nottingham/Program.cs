@@ -1,5 +1,6 @@
-using Mission6_Nottingham.Models;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Mission6_Nottingham.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

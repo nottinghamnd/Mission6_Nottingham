@@ -3,15 +3,24 @@
 *@
 @{
 }
-@model NewMovie
+@model Movie
 
 <h1>Add a Movie to Joels Famous Database!</h1>
-<p>"*" indicates required field</p>
 <br />
 <form method="post">
 
-    <label asp-for="Category">*Category</label>
-    <input asp-for="Category"/>
+    <input type="hidden" asp-for="MovieId" />
+
+    @* <label asp-for="CategoryName">*Category</label>
+    <input asp-for="CategoryName"/>
+    <br /> *@
+    <select asp-for="CategoryId">
+        <option value="">Select a Category</option>
+        @foreach (Category m in ViewBag.Categories)
+        {
+            <option value="@m.CategoryId">@m.CategoryName</option>
+        }
+    </select>
     <br />
 
     <label asp-for="Title">*Title</label>
@@ -55,4 +64,6 @@
     <br />
 
     <button type="submit">Submit Movie</button>
+
+    <div asp-validation-summary="All"></div>
 </form>
